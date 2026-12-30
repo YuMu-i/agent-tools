@@ -43,3 +43,15 @@
 ## Alternatives for better results
 
 - Offer a theme variant by changing only the variable values when the user wants the same style in a different color family. Rewriting the whole prompt for a color change reintroduces the hardcoded values the variables exist to prevent.
+
+## Ship theme variants, not just one look
+
+- A single extracted style is not enough. Provide at least a dark and a light variant of the same design language, plus a festive variant when the user wants one (e.g. Chinese New Year), switchable in the page with the choice remembered across reloads.
+
+- Variants share one variable system. Each variant only swaps the values of `--accent`, `--accent-2`, `--bg`, `--glow` and the decorative elements; components never hardcode theme colors.
+
+- Light variant: warm off-white background, white cards, light hairline borders, dark text, accent deepened enough to keep contrast on light surfaces, glow becomes a soft shadow, background texture (grid, orbit rings, sparkles) rendered in pale tones. Primary button flips to dark fill with light text when that reads clearer.
+
+- Festive variant (Chinese New Year example): deep red near-black background, vermilion accent with gold as `--accent-2`, warm gold glow, gold hairline borders and gold primary button. Decorations swap to the festival vocabulary — swaying 福 lanterns, twinkling fireworks, auspicious-cloud patterns, the mascot wearing a small red hat and holding a gold coin. Keep it restrained and premium; do not pile on saturated red and green.
+
+- Semantic feedback colors stay distinguishable in every variant. When the theme itself is red, error feedback needs its own treatment (e.g. rose banner plus icon) so wrong never blends into the theme.
