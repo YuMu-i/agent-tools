@@ -1,8 +1,10 @@
-# skills
+# agent-tools
 
-Personal agent skills.
+Personal agent tools and skills.
 
-## reference_design_prompt
+## skills/
+
+### reference_design_prompt
 
 Turn a reference website into a reusable design prompt with theme colors as
 variables (`--accent`, `--accent-2`, `--bg`, `--glow`), and apply that prompt
