@@ -1,4 +1,4 @@
 name: reference_design_prompt
 title: Reference Design Prompt
-description: Turn a reference website the user likes into a reusable design prompt with theme colors as variables, and apply that prompt to restyle an existing page without losing its function or progress. Use for any design style extraction, style prompt or page restyle request.
+description: Turn a reference website the user likes (设计风格, 弄成提示词, 浅色版, 过年风格, 元旦风格) into a reusable design prompt with theme colors as variables and dark, light and festival variants, and apply that prompt to restyle an existing page without losing its function or progress. Use for any design style extraction, style prompt, theme variant or page restyle request.
 category: Creation

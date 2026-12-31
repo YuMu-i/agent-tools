@@ -24,17 +24,33 @@
 
 - End the prompt with the mood in plain words, so a tool that misses a detail still lands near the right feeling.
 
+## Ship theme variants, not just one look
+
+- Provide at least a dark and a light variant of the same design language. Add a festival variant when the user wants one, and make the variants switchable in the page with the choice remembered across reloads.
+
+- Share one variable system across every variant. Each variant swaps only the values of `--accent`, `--accent-2`, `--bg` and `--glow` plus its decorative elements, and components never hardcode theme colors.
+
+- Build the light variant on a warm off-white background with white cards, light hairline borders and dark text. Deepen the accent enough to keep contrast on light surfaces, turn the glow into a soft shadow, render background texture in pale tones, and flip the primary button to a dark fill with light text when that reads clearer.
+
+- Build a Spring Festival or Chinese New Year variant on a deep red near-black background with a vermilion accent, gold as `--accent-2`, a warm gold glow, gold hairline borders and a gold primary button. Swap decorations to the festival vocabulary, such as swaying 福 lanterns, twinkling fireworks and auspicious cloud patterns, and keep the result restrained rather than piling on saturated red and green.
+
+- Build a 元旦 variant as a modern calendar New Year look, distinct from Spring Festival. Use a deep blue near-black background with champagne gold and ice blue, gold hairline borders, and decorations such as balloons, fireworks, champagne glasses, confetti, starlight and a year marker. Leave out Spring Festival red, 福 characters and lanterns.
+
+- Keep semantic feedback colors distinguishable in every variant. When the theme itself is red, give error feedback its own treatment, such as a rose banner plus an icon, so wrong never blends into the theme.
+
 ## Apply the prompt to an existing page
 
 - Restyle only what the user asked to restyle. Preserve the page function, content and saved progress or data exactly, and say so when handing it back.
 
 - Put the theme variables in one place in the code, such as a single theme stylesheet, and derive the other surface colors from them. Verify no stray hardcoded theme hex values remain outside that place.
 
-- Verify the restyled page before reporting it ready. Check that prior progress or data counts are unchanged, the phone layout has no horizontal overflow, interactive states and feedback colors still read clearly against the new theme, and text stays legible where a web font fails to load and a fallback renders.
+- Verify the restyled page before reporting it ready. Check that prior progress or data counts are unchanged, the phone layout has no horizontal overflow, every variant switches and survives a reload, interactive states and feedback colors still read clearly against each theme, and text stays legible where a web font fails to load and a fallback renders.
 
 - Present the result for the user to look at rather than declaring the look approved. A passing build check proves the page works, not that the user likes how it looks.
 
 ## Available connectors
+
+- [GitHub Repository Limits](~/workspace/custom-connectors/custom.github_repository_limits/CONNECTOR.md) for the repository creation limit and the checks to run before storing or syncing this skill in a repository the user has selected.
 
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
 
@@ -43,15 +59,3 @@
 ## Alternatives for better results
 
 - Offer a theme variant by changing only the variable values when the user wants the same style in a different color family. Rewriting the whole prompt for a color change reintroduces the hardcoded values the variables exist to prevent.
-
-## Ship theme variants, not just one look
-
-- A single extracted style is not enough. Provide at least a dark and a light variant of the same design language, plus a festive variant when the user wants one (e.g. Chinese New Year), switchable in the page with the choice remembered across reloads.
-
-- Variants share one variable system. Each variant only swaps the values of `--accent`, `--accent-2`, `--bg`, `--glow` and the decorative elements; components never hardcode theme colors.
-
-- Light variant: warm off-white background, white cards, light hairline borders, dark text, accent deepened enough to keep contrast on light surfaces, glow becomes a soft shadow, background texture (grid, orbit rings, sparkles) rendered in pale tones. Primary button flips to dark fill with light text when that reads clearer.
-
-- Festive variant (Chinese New Year example): deep red near-black background, vermilion accent with gold as `--accent-2`, warm gold glow, gold hairline borders and gold primary button. Decorations swap to the festival vocabulary — swaying 福 lanterns, twinkling fireworks, auspicious-cloud patterns, the mascot wearing a small red hat and holding a gold coin. Keep it restrained and premium; do not pile on saturated red and green.
-
-- Semantic feedback colors stay distinguishable in every variant. When the theme itself is red, error feedback needs its own treatment (e.g. rose banner plus icon) so wrong never blends into the theme.
